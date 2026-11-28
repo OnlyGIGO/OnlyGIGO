@@ -1,0 +1,76 @@
+name: Redraw profile
+
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'generator/**'
+      - '.github/workflows/redraw.yml'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: redraw
+  cancel-in-progress: true
+
+jobs:
+  redraw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: generator/package-lock.json
+
+      - name: Install
+        working-directory: generator
+        run: npm ci --omit=dev --no-audit --no-fund
+
+      - name: Start from the current drawings
+        run: |
+          mkdir -p out
+          if git fetch --depth=1 origin output; then
+            git archive FETCH_HEAD | tar -x -C out
+          fi
+
+      - name: Draw
+        working-directory: generator
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node build.mjs live --out ../out --readme ../README.md
+
+      - name: Publish the drawings to the output branch
+        working-directory: out
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git init -q -b output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Redraw profile cards"
+          git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
+
+      - name: Commit new blog posts to the README
+        run: |
+          if ! git diff --quiet README.md; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -q -m "Update latest blog posts" README.md
+            git push -q
+          fi
+
+      # Scheduled workflows stop after 60 quiet days in public repositories.
+      - name: Keep the schedule alive
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/redraw.yml/enable" --silent
