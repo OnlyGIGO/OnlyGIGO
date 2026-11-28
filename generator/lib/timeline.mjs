@@ -17,14 +17,14 @@ const lines = [
   ['| * ', 7, 31, '(private)'],
   ['| * ', 7, 19],
   ['| * ', 7, 26],
-  ['* | ', '2b8e4d0 2025', 'Serve as CTO at EquilAI, an AI consulting company'],
   ['| * ', 7, 22],
-  ['| * ', 7, 34],
   ['* | ', '9c41f7e 2025', 'Earn the Cisco Ethical Hacker certificate'],
+  ['| * ', 7, 34],
   ['| * ', 7, 28],
   ['| * ', 7, 15],
   ['* | ', '4e7b1a2 2022', 'Start software engineering at Metropolia UAS'],
   ['| * ', 7, 24],
+  ['| * ', 7, 18],
   ['|/  ', null, null],
   ['* ', '0f0c0de 2015', 'Create this GitHub account, still in school'],
 ];
@@ -57,8 +57,7 @@ export function timeline(mode = 'dark') {
     h: H,
     title: 'Career as git log',
     desc:
-      'Joined Hairmail as a frontend and UI/UX developer in 2026. CTO at EquilAI, an AI consulting company, 2025 to 2026. ' +
-      'Cisco Ethical Hacker certificate in 2025. Started software engineering at Metropolia University of Applied Sciences in 2022. ' +
+      'Joined Hairmail as a frontend and UI/UX developer in 2026. Cisco Ethical Hacker certificate in 2025. Started software engineering at Metropolia University of Applied Sciences in 2022. ' +
       'GitHub account since 2015. A parallel branch of redacted commits stands for private and company work.',
     body,
   });
