@@ -1,6 +1,6 @@
 // Text is drawn as outlines so every card looks the same on every machine.
 // SVGs shown through <img> cannot load web fonts, so this is the only way
-// to get Geist everywhere.
+// to get Mona Sans everywhere.
 import fs from 'node:fs';
 import opentype from 'opentype.js';
 

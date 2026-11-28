@@ -1,4 +1,4 @@
-// "AI, classic ML or plain code?" as a flow chart. Four requests take turns
+// "AI, classic ML or plain code?" as a flow chart. Five requests take turns
 // at the top and the path each one takes lights up step by step.
 import { svgDoc, n, roundedRect } from './svg.mjs';
 import { label, wrapUi } from './type.mjs';
@@ -13,23 +13,25 @@ const OX = 480;
 const OW = 380;
 const PHASE = 4.6;
 
+// Each request and where it ends up: an outcome, or 3 for back to the person who asked.
 const requests = [
-  'Check that a Finnish business ID is valid',
-  'Predict how many orders we get next month',
-  'Turn emailed orders into order lines',
-  'Make the app smarter',
+  ['Check that a Finnish business ID is valid', 0],
+  ['Predict how many orders we get next month', 1],
+  ['Turn emailed orders into order lines', 2],
+  ['Translate the product pages into Swedish', 2],
+  ['Make the app smarter', 3],
 ];
 
 const questions = [
   'Can the rules be written down?',
   'Structured data and a clear target?',
-  'Messy text, images or open-ended output?',
+  'Messy input, open-ended output or a task that needs a lot of context?',
 ];
 
 const outcomes = [
   ['Plain code', 'Validation, pricing rules, parsers, SQL. Fast, testable and free to run.'],
   ['Classic ML', 'Forecasts, scoring and anomaly detection on data I can measure against.'],
-  ['An LLM behind guardrails', 'Messy text into structured data, search by meaning. Always behind schemas, evals and validation.'],
+  ['An LLM behind guardrails', 'Messy text into structured data, translations where the context matters, search by meaning. Always behind schemas, evals and validation.'],
 ];
 
 const fallback = 'Nobody can say what it should do yet. Back to the person who asked.';
@@ -39,9 +41,12 @@ export function flow(mode = 'dark') {
   const cycle = PHASE * requests.length;
   const lit = t.accent;
 
-  // Geometry.
+  // Geometry. A question that does not fit on one line gets a taller box.
   const req = { x: QX, y: 24, w: QW, h: 52 };
-  const qs = questions.map((q, i) => ({ x: QX, y: 112 + i * 112, w: QW, h: 58, text: q }));
+  const qs = questions.map((q, i) => {
+    const lines = wrapUi(q, QW - 40, { size: 15.5, weight: 500 });
+    return { x: QX, y: 112 + i * 112, w: QW, h: 38 + lines.length * 20, lines };
+  });
   const qc = qs.map((q) => q.y + q.h / 2);
   const fbLines = wrapUi(fallback, QW - 40, { size: 14.5 });
   const fb = { x: QX, y: qs[2].y + qs[2].h + 40, w: QW, h: 30 + fbLines.length * 20 };
@@ -65,12 +70,15 @@ export function flow(mode = 'dark') {
   const arrowRight = (x, y) => `M${x - 7} ${y - 5}L${x - 1} ${y}L${x - 7} ${y + 5}`;
 
   // Which elements light up for each request, in travel order.
-  const routes = [
-    ['req', 's0', 'q0', 'y0', 'o0'],
-    ['req', 's0', 'q0', 's1', 'q1', 'y1', 'o1'],
-    ['req', 's0', 'q0', 's1', 'q1', 's2', 'q2', 'y2', 'o2'],
-    ['req', 's0', 'q0', 's1', 'q1', 's2', 'q2', 's3', 'fb'],
-  ];
+  const routes = requests.map(([, to]) => {
+    const route = ['req'];
+    for (let i = 0; i <= Math.min(to, 2); i++) {
+      route.push(`s${i}`, `q${i}`);
+    }
+    if (to < 3) route.push(`y${to}`, `o${to}`);
+    else route.push('s3', 'fb');
+    return route;
+  });
   const windows = {};
   routes.forEach((route, p) => {
     const start = p * PHASE;
@@ -89,10 +97,10 @@ export function flow(mode = 'dark') {
   let base = '';
   let glow = '';
 
-  // Request box with the four requests taking turns.
+  // Request box with the requests taking turns.
   base += `<path d="${roundedRect(req.x, req.y, req.w, req.h, 12)}" fill="${t.panel}" stroke="${t.border}"/>`;
   glow += `<path d="${roundedRect(req.x, req.y, req.w, req.h, 12)}" stroke="${lit}" stroke-width="1.6" opacity="${op('req')}" ${anim('req')}/>`;
-  requests.forEach((r, i) => {
+  requests.forEach(([r], i) => {
     const words = label(`“${r}”`, { x: req.x + req.w / 2, y: req.y + req.h / 2 + 5.5, size: 15.5, weight: 500, fill: t.text, anchor: 'middle' });
     const w = [[i * PHASE + 0.05, (i + 1) * PHASE - 0.1]];
     css += windowKeyframes(`kr${i}`, w, cycle, 0.3);
@@ -112,7 +120,9 @@ export function flow(mode = 'dark') {
   // Questions.
   qs.forEach((q, i) => {
     base += `<path d="${roundedRect(q.x, q.y, q.w, q.h, 12)}" fill="${t.panel}" stroke="${t.border}"/>`;
-    base += label(q.text, { x: q.x + 20, y: q.y + q.h / 2 + 5.5, size: 15.5, weight: 500, fill: t.text });
+    q.lines.forEach((l, j) => {
+      base += label(l, { x: q.x + 20, y: q.y + q.h / 2 + 5.5 + (j - (q.lines.length - 1) / 2) * 20, size: 15.5, weight: 500, fill: t.text });
+    });
     glow += `<path d="${roundedRect(q.x, q.y, q.w, q.h, 12)}" stroke="${lit}" stroke-width="1.6" opacity="${op('q' + i)}" ${anim('q' + i)}/>`;
   });
 
@@ -147,8 +157,8 @@ export function flow(mode = 'dark') {
     title: 'How I decide between plain code, classic machine learning and an LLM',
     desc:
       'Flow chart. Can the rules be written down? Then plain code. Otherwise, is there structured data and a clear target? Then classic ML. ' +
-      'Otherwise, is it messy text, images or open-ended output? Then an LLM behind schemas, evals and validation. If none of these, the problem is not understood yet. ' +
-      'Examples: checking a Finnish business ID goes to plain code, predicting next month’s orders to classic ML, turning emailed orders into order lines to an LLM, and “make the app smarter” back to the person who asked.',
+      'Otherwise, is the input messy, the output open-ended or does the task need a lot of context? Then an LLM behind schemas, evals and validation. If none of these, the problem is not understood yet. ' +
+      'Examples: checking a Finnish business ID goes to plain code, predicting next month’s orders to classic ML, turning emailed orders into order lines and translating the product pages into Swedish to an LLM, and “make the app smarter” back to the person who asked.',
     css,
     body: base + glow,
   });

@@ -15,6 +15,8 @@ const glyphs = {
   chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
   check: 'M4 12.5 9.5 18 20 6',
   templ: 'M9 7 4 12l5 5M15 7l5 5-5 5',
+  syringe: 'M19 2l3 3M20.5 3.5 16.5 7.5M13.7 4.7l5.6 5.6M14.7 5.7 18.3 9.3 10.3 17.3 6.7 13.7ZM8.5 15.5 3 21',
+  folderSearch: 'M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2h8.5A1.5 1.5 0 0 1 21 8.5V11M3 6.5v11A1.5 1.5 0 0 0 4.5 19H10M19 19l3 3M20 16.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z',
 };
 
 const groups = [
@@ -43,7 +45,10 @@ const groups = [
     ['GitHub Actions', 'siGithubactions'], ['Jenkins', 'siJenkins'], ['AWS', 'cloud'], ['Linux', 'siLinux'],
   ]],
   ['Security', [
-    ['Wireshark', 'siWireshark'], ['Nmap', 'scan'], ['Nikto', 'shield'], ['OWASP Top 10', 'siOwasp'],
+    ['Burp Suite', 'siBurpsuite'], ['sqlmap', 'syringe'], ['Metasploit', 'siMetasploit'],
+    ['Nmap', 'scan'], ['Wireshark', 'siWireshark'], ['Hashcat', 'siHashcat'],
+    ['Gobuster', 'folderSearch'], ['Nikto', 'shield'], ['Kali Linux', 'siKalilinux'],
+    ['OWASP Top 10', 'siOwasp'], ['Hack The Box', 'siHackthebox'],
   ]],
   ['Testing and tooling', [
     ['Jest', 'siJest'], ['Pytest', 'siPytest'], ['JUnit 5', 'siJunit5'], ['golangci-lint', 'check'],

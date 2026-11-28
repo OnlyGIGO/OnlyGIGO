@@ -5,7 +5,8 @@
 //                       --readme <path> also refresh the blog post list in the README
 //
 // Live mode needs GITHUB_TOKEN. Each source fails on its own: if WakaTime is
-// down, the old languages card simply stays in place.
+// down, the old languages card simply stays in place. SKY_DATE=2026-12-14
+// draws the shooting stars for another night.
 import fs from 'node:fs';
 import path from 'node:path';
 import { MODES } from './lib/theme.mjs';
@@ -62,7 +63,8 @@ async function buildLive() {
   console.log('live ->', dir);
 
   const kp = mock ? mock.kp : await attempt('kp index', fetchKp);
-  for (const mode of MODES) write(dir, `header-${mode}.svg`, header({ kp: kp ?? 2, mode }));
+  const date = process.env.SKY_DATE ? new Date(`${process.env.SKY_DATE}T00:00:00Z`) : new Date();
+  for (const mode of MODES) write(dir, `header-${mode}.svg`, header({ kp: kp ?? 2, date, mode }));
 
   const gh = mock ? mock.github : token ? await attempt('github', () => fetchGitHub(LOGIN, token)) : null;
   if (gh) {
