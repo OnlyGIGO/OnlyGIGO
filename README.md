@@ -12,7 +12,7 @@ Almost everything I build lives in private and company repositories, so the publ
 
 I build with AI agents every day and hold their output to the same standard as my own code. Written rules and a review before every merge keep it maintainable, fast and secure, so nobody has to clean up after the agent later.
 
-Security is part of the design from day one. I hold Cisco's Ethical Hacker certificate and write about the parsing and validation mistakes that let attacks like XSS and SQL injection through.
+Security is part of the design from day one, and I hold Cisco's Ethical Hacker certificate.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OnlyGIGO/OnlyGIGO/main/assets/career-dark.svg">
@@ -65,9 +65,13 @@ GitHub counts my private and company contributions here without showing what the
   <img alt="Hours of coding tracked by WakaTime and the share of each language." src="https://raw.githubusercontent.com/OnlyGIGO/OnlyGIGO/output/languages-light.svg" width="100%">
 </picture>
 
-## Writing
+## Parsing and validation
 
-I write about the bugs that hide in parsers and input validation.
+Most injection bugs I have run into were not caused by missing validation. The input was validated, just not the same way it was later read. The RFCs behind formats like XML, XMPP and email addresses leave room with their "should" and "may", and every language and library fills that room differently. Send XML with two author elements through a Python validator to a Go service, and Python checks the first one while Go stores the last one. The XSS payload in the second element goes straight through a validator that did exactly what it was written to do.
+
+To prevent it I parse once at the boundary, reject anything ambiguous such as duplicate fields, and rebuild the data from the validated values instead of passing the raw input along. I also validate the whole format and not only the fields the code uses, since a field nobody checks but everyone forwards is exactly what an attacker needs. A strict schema helps, but it does not replace knowing the spec.
+
+The longer versions of both cases are on my blog.
 
 <!-- posts:start -->
 [Parsing and Validation: You should always understand what you are parsing and not be hyperfocused on clean code](https://onlygigo.github.io/posts/problems-of-clean-code-and-lack-of-understanding/)<br>
