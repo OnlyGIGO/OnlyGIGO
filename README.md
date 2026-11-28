@@ -42,6 +42,7 @@ Most real systems end up mixing them. An LLM turns an emailed order into structu
 
 ## Public projects
 
+<p>
 <a href="https://github.com/eemelimu/geniegains-mobile-ui"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OnlyGIGO/OnlyGIGO/main/assets/project-geniegains-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OnlyGIGO/OnlyGIGO/main/assets/project-geniegains-light.svg">
@@ -52,6 +53,7 @@ Most real systems end up mixing them. An LLM turns an emailed order into structu
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OnlyGIGO/OnlyGIGO/main/assets/project-neatipy-light.svg">
   <img alt="Neatipy. Fast pretty printer for Python objects with its own LRU cache." src="https://raw.githubusercontent.com/OnlyGIGO/OnlyGIGO/main/assets/project-neatipy-light.svg" width="49%">
 </picture></a>
+</p>
 
 The GenieGains API lives in [its own repository](https://github.com/salopietari/geniegains-rest-api).
 
