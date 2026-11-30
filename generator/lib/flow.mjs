@@ -29,7 +29,7 @@ const questions = [
 ];
 
 const outcomes = [
-  ['Plain code', 'Validation, pricing rules, parsers, SQL. Fast, testable and free to run.'],
+  ['Plain code', 'Validation, regex, pricing rules, parsers, SQL. Fast, testable and free to run.'],
   ['Classic ML', 'Forecasts, scoring and anomaly detection on data I can measure against.'],
   ['An LLM behind guardrails', 'Messy text into structured data, translations where the context matters, search by meaning. Always behind schemas, evals and validation.'],
 ];
