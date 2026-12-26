@@ -6,7 +6,7 @@
 
 ## About
 
-I have been programming since I was a kid and never really stopped. This account dates back to 2015. I studied software engineering at Metropolia University of Applied Sciences, and today I work at Hairmail on the frontend, UI/UX and the web shop.
+I have been programming since I was a kid and never really stopped. This account dates back to 2015. I studied software engineering at Metropolia University of Applied Sciences and joined Hairmail to work on the frontend, UI/UX and the web shop. Today I am the Digital Business and Systems Manager there.
 
 Almost everything I build lives in private and company repositories, so the public side of this profile is small on purpose. Across those projects I have planned and built large systems from the data model up, with services, deploys and failure handling worked out before the first line of code.
 
@@ -17,7 +17,7 @@ Hacking and security are a big interest of mine. I practice on Hack The Box, pic
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OnlyGIGO/OnlyGIGO/main/assets/career-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/OnlyGIGO/OnlyGIGO/main/assets/career-light.svg">
-  <img alt="Career as git log. 2026: joined Hairmail as a frontend and UI/UX developer. 2022: started studying software engineering at Metropolia UAS. 2015: created this GitHub account, still in school. A parallel branch of redacted commits stands for private and company work." src="https://raw.githubusercontent.com/OnlyGIGO/OnlyGIGO/main/assets/career-light.svg" width="100%">
+  <img alt="Career as git log. 2026: promoted to Digital Business and Systems Manager at Hairmail. Earlier in 2026: joined Hairmail as a frontend and UI/UX developer. 2022: started studying software engineering at Metropolia UAS. 2015: created this GitHub account, still in school. A parallel branch of redacted commits stands for private and company work." src="https://raw.githubusercontent.com/OnlyGIGO/OnlyGIGO/main/assets/career-light.svg" width="100%">
 </picture>
 
 ## When to use AI
