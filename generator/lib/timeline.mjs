@@ -13,8 +13,12 @@ const R = (len) => '█'.repeat(len);
 // [graph, hash, year, message, refs] for public lines,
 // [graph, hashLen, msgLen, refs] for redacted private ones.
 const lines = [
-  ['* ', '6f3a91c 2026', 'Join Hairmail as a frontend and UI/UX developer', '(HEAD -> main)'],
-  ['| * ', 7, 31, '(private)'],
+  ['* ', 'a94c2e8 2026', 'Get promoted to Digital Business and Systems Manager', '(HEAD -> main)'],
+  ['| * ', 7, 25, '(private)'],
+  ['| * ', 7, 33],
+  ['| * ', 7, 20],
+  ['* | ', '6f3a91c 2026', 'Join Hairmail as a frontend and UI/UX developer'],
+  ['| * ', 7, 31],
   ['| * ', 7, 19],
   ['| * ', 7, 26],
   ['| * ', 7, 22],
@@ -56,7 +60,7 @@ export function timeline(mode = 'dark') {
     h: H,
     title: 'Career as git log',
     desc:
-      'Joined Hairmail as a frontend and UI/UX developer in 2026. Started studying software engineering at Metropolia University of Applied Sciences in 2022. ' +
+      'Joined Hairmail as a frontend and UI/UX developer in 2026 and was promoted to Digital Business and Systems Manager the same year. Started studying software engineering at Metropolia University of Applied Sciences in 2022. ' +
       'GitHub account since 2015. A parallel branch of redacted commits stands for private and company work.',
     body,
   });
